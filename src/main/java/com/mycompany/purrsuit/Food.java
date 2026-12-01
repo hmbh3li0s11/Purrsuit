@@ -49,7 +49,9 @@ public class Food extends Item implements Usable{
         amount--;
         if(catCharacter.catLikes.equalsIgnoreCase(flavor)){
             catCharacter.hunger+=satiation*2;
-        }else{
+        }else if(catCharacter.catDislikes.equalsIgnoreCase(flavor)){
+            catCharacter.hunger+=0;
+        }else{  
             catCharacter.hunger+=satiation;
         }
         
