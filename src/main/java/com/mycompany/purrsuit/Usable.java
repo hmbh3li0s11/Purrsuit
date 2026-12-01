@@ -9,5 +9,5 @@ package com.mycompany.purrsuit;
  * @author hannah, sabbie
  */
 public interface Usable {
-    
+    void use(catCharacter catCharacter);
 }

@@ -8,6 +8,31 @@ package com.mycompany.purrsuit;
  *
  * @author hannah, sabbie
  */
-public class Item {
+public abstract class Item {
+    String name;
+    String description;
+    int amount;
     
+    //constructor
+    public Item(String name, String description){
+        this.name=name;
+        this.description=description;
+        this.amount=0;
+    }
+    
+    //getters
+    public String getName() {
+        return name;
+    }
+    public String getDescription() {
+        return description;
+    }
+    public int getAmount() {
+        return amount;
+    }
+    
+    //other methods
+    public void remove(){
+        this.amount--;
+    }
 }

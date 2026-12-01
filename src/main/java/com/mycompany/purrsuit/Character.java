@@ -14,6 +14,7 @@ public abstract class Character {
     protected int baseATK, baseHP, baseDEF, noOfTurns, level, range;
     protected double atk, hp, def;
 
+    //constructor
     public Character(String name, String skillName, String skillDesc, int baseATK, int baseHP, int baseDEF, int range) {
         this.name = name;
         this.skillName = skillName;
@@ -32,43 +33,36 @@ public abstract class Character {
     public String getName() {
         return name;
     }
-
     public String getSkillName() {
         return skillName;
     }
-
     public String getSkillDesc() {
         return skillDesc;
     }
-
     public int getBaseATK() {
         return baseATK;
     }
-
     public int getBaseHP() {
         return baseHP;
     }
-
     public int getBaseDEF() {
         return baseDEF;
     }
-
     public int getNoOfTurns() {
         return noOfTurns;
     }
-
     public int getLevel() {
         return level;
     }
-
+    public int getRange() {
+        return range;
+    }
     public double getAtk() {
         return atk;
     }
-
     public double getHp() {
         return hp;
     }
-
     public double getDef() {
         return def;
     }

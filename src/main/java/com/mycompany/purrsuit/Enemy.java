@@ -6,7 +6,7 @@ package com.mycompany.purrsuit;
 
 /**
  *
- * @author hannah
+ * @author hannah, sabbie
  */
 public class Enemy extends Character{
     private String type;
@@ -18,6 +18,7 @@ public class Enemy extends Character{
     }
     
     //getter
+
     public String getType() {
         return type;
     }
@@ -40,7 +41,16 @@ public class Enemy extends Character{
     //other methods
     @Override
     public void heal() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if(this.type.equalsIgnoreCase("normal")){
+            hp+=0.05*baseHP;
+            System.out.printf("%s has healed!",name);
+        }else if(this.type.equalsIgnoreCase("elite")){
+            hp+=0.10*baseHP;
+            System.out.printf("%s has healed!",name);
+        }else if(this.type.equalsIgnoreCase("boss")){
+            hp+=0.15*baseHP;
+            System.out.printf("%s has healed!",name);
+        }
     }
 
     @Override
