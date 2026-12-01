@@ -6,7 +6,7 @@ package com.mycompany.purrsuit;
 
 /**
  *
- * @author hannah
+ * @author hannah, sabbie
  */
 public class Purrsuit {
 
