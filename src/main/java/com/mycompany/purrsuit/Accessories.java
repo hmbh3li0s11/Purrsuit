@@ -41,19 +41,29 @@ public class Accessories extends Item implements Usable{
 
     //other methods
     @Override
-    public void use(catCharacter catCharacter) {
+    public void use(Player player,catCharacter catCharacter){
+        if(catCharacter.accessorySlots.length<3){
         equipped=true;
-        this.amount--;
+        amount--;
+        player.removeUnobtainedItems();
         catCharacter.atk+=catCharacter.baseATK*incATK;
         catCharacter.hp+=catCharacter.baseHP*incHP;
         catCharacter.def+=catCharacter.baseDEF*incDEF;
+        }else{
+            System.out.println("Accessory Slots Full! (max: 3)");
+        }
     }
-    public void unequip(catCharacter catCharacter){
+    public void unequip(Player player, catCharacter catCharacter)throws noAccessoryException{
+        if(catCharacter.accessorySlots.length<=0){
+            throw new noAccessoryException(catCharacter.getName() + "doesn't have any accessories!");
+        }else{
         equipped=false;
-        this.amount++;
+        amount++;
+        player.obtainItem(this);
         catCharacter.atk-=catCharacter.baseATK*incATK;
         catCharacter.hp-=catCharacter.baseHP*incHP;
         catCharacter.def-=catCharacter.baseDEF*incDEF;
+        }
     }
     
     
