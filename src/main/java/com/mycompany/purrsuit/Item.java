@@ -8,10 +8,9 @@ package com.mycompany.purrsuit;
  *
  * @author hannah, sabbie
  */
-public abstract class Item {
-    String name;
-    String description;
-    int amount;
+public abstract class Item implements Usable{
+    private String name, description;
+    protected int amount;
     
     //constructor
     public Item(String name, String description){
@@ -33,6 +32,7 @@ public abstract class Item {
     
     //other methods
     public void remove(){
-        this.amount--;
+        amount--;
     }
+    
 }

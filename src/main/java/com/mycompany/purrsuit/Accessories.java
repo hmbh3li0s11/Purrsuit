@@ -8,7 +8,7 @@ package com.mycompany.purrsuit;
  *
  * @author hannah, sabbie
  */
-public class Accessories extends Item implements Usable{
+public class Accessories extends Item{
     double incATK;
     double incHP;
     double incDEF;
@@ -53,9 +53,9 @@ public class Accessories extends Item implements Usable{
             System.out.println("Accessory Slots Full! (max: 3)");
         }
     }
-    public void unequip(Player player, catCharacter catCharacter)throws noAccessoryException{
+    public void unequip(Player player, catCharacter catCharacter){
         if(catCharacter.accessorySlots.length<=0){
-            throw new noAccessoryException(catCharacter.getName() + "doesn't have any accessories!");
+            System.out.println(catCharacter.getName() + "doesn't have any accessories!");
         }else{
         equipped=false;
         amount++;

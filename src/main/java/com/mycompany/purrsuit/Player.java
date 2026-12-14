@@ -11,10 +11,10 @@ import java.util.ArrayList;
  *
  * @author hannah, sabbie
  */
-public class Player {
+public class Player{
     private String name, type;
-    private ArrayList<Item> inventory;
-    private catCharacter chosenCat;
+    protected ArrayList<Item> inventory;
+    protected catCharacter chosenCat;
     
     //constructor
     public Player(){
@@ -50,13 +50,39 @@ public class Player {
     }
     
     //other methods
-    public void sortItems(){
-        
+    public void removeUnobtainedItems(){
+        for(Item item:inventory){
+            if(item.amount==0){
+                inventory.remove(item);
+            }
+        }
     }
     public void petCat(catCharacter cat){
+        cat.affection+=15;
+    }
+    public void obtainItem(Item newItem){
+        boolean check = false;
+        for(Item item : inventory){
+            if(item.getName().equalsIgnoreCase(newItem.getName())){
+                check=true;
+            }
+        }
+        if(check==true){
+            newItem.amount++;
+        }else{
+        inventory.add(newItem);
+        }
         
     }
-    public void takeItem(Item item){
-        
+    public Item selectItem(String name){
+        boolean found = false;
+        for(Item item : inventory){
+            if(item.getName().equalsIgnoreCase(name)){
+                found = true;
+                return item;
+            }
+        }
+        return null;
     }
+
 }

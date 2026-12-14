@@ -8,13 +8,17 @@ package com.mycompany.purrsuit;
  *
  * @author hannah, sabbie
  */
-public class Enemy extends Character{
+public class Enemy extends Character implements AffectionSource{
     private String type;
     protected int affectionReward;
-    public Enemy(String name, String type, String skillName, String skillDesc, int baseATK, int baseHP, int baseDEF, int range) {
-        super(name, skillName, skillDesc, baseATK, baseHP, baseDEF, range);
+    protected TreasureChest chest;
+    private boolean heals=false;
+    public Enemy(String name, String type, String skillName, String skillDesc, int baseATK, int baseHP, int baseDEF, TreasureChest chest, boolean heals) {
+        super(name, skillName, skillDesc, baseATK, baseHP, baseDEF);
         this.type=type;
         this.affectionReward=setAffectionReward();
+        this.chest=chestReward(chest);
+        this.heals=heals;
     }
     
     //getter
@@ -28,10 +32,14 @@ public class Enemy extends Character{
     }
     
     //setter
-    private int setAffectionReward() {
+    public final TreasureChest chestReward(TreasureChest chest){
         if(type.equalsIgnoreCase("Boss")){
-            return level+(9);
-        }else if(type.equalsIgnoreCase("Elite")){
+            return chest;
+        }return null;
+    }
+    @Override
+    public final int setAffectionReward() {
+        if(type.equalsIgnoreCase("Elite")){
             return level+(4);
         }else if(type.equalsIgnoreCase("Normal")){
             return level+1;
@@ -41,13 +49,13 @@ public class Enemy extends Character{
     //other methods
     @Override
     public void heal() {
-        if(this.type.equalsIgnoreCase("normal")){
+        if(type.equalsIgnoreCase("normal")){
             hp+=0.05*baseHP;
             System.out.printf("%s has healed!",name);
-        }else if(this.type.equalsIgnoreCase("elite")){
+        }else if(type.equalsIgnoreCase("elite")){
             hp+=0.10*baseHP;
             System.out.printf("%s has healed!",name);
-        }else if(this.type.equalsIgnoreCase("boss")){
+        }else if(type.equalsIgnoreCase("boss")){
             hp+=0.15*baseHP;
             System.out.printf("%s has healed!",name);
         }
@@ -55,17 +63,28 @@ public class Enemy extends Character{
 
     @Override
     public void turnEffect() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
-
-    @Override
-    public void skill() {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+        if(heals=true){
+            heal();
+        }
+        if(name.equalsIgnoreCase("Sir G")){
+            if(noOfTurns==5){
+            atk*=(0.20*baseATK);
+        }//There will be if statements of similar structure for each enemy
+        }
     }
 
     @Override
     public void displayInfo() {
         System.out.printf("Level %d - %s : %s \n %s \n %s", level, type, name, skillName, skillDesc);
+    }
+
+    @Override
+    public void skill(Character opponent) {
+       if(type.equalsIgnoreCase("Boss")){
+           opponent.hp-=(0.15*opponent.hp);
+       }else{
+           opponent.hp-=(1.5*atk);
+       }
     }
     
 }

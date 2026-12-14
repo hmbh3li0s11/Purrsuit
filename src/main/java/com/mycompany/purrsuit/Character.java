@@ -4,6 +4,8 @@
  */
 package com.mycompany.purrsuit;
 
+import java.util.Scanner;
+
 /**
  *
  * @author hannah, sabbie
@@ -11,11 +13,12 @@ package com.mycompany.purrsuit;
 public abstract class Character {
 
     protected String name, skillName, skillDesc;
-    protected int baseATK, baseHP, baseDEF, noOfTurns, level, range;
+    protected int baseATK, baseHP, baseDEF, noOfTurns, level;
     protected double atk, hp, def;
+    protected boolean inTurn=false;
 
     //constructor
-    public Character(String name, String skillName, String skillDesc, int baseATK, int baseHP, int baseDEF, int range) {
+    public Character(String name, String skillName, String skillDesc, int baseATK, int baseHP, int baseDEF) {
         this.name = name;
         this.skillName = skillName;
         this.skillDesc = skillDesc;
@@ -26,7 +29,6 @@ public abstract class Character {
         this.baseDEF = baseDEF;
         this.def = baseDEF;
         this.noOfTurns = 0;
-        this.range=range;
     }
 
     //getters
@@ -54,9 +56,6 @@ public abstract class Character {
     public int getLevel() {
         return level;
     }
-    public int getRange() {
-        return range;
-    }
     public double getAtk() {
         return atk;
     }
@@ -68,16 +67,21 @@ public abstract class Character {
     }
 
     //other methods
-    public void battle(Character character) {
-
-    }
 
     public abstract void heal();
 
     public abstract void turnEffect();
 
-    public abstract void skill();
+    public abstract void skill(Character oppenent);
 
     public abstract void displayInfo();
-
+    
+    protected void attack(Character opponent){
+        noOfTurns++;
+        inTurn=true;
+        turnEffect();
+        this.skill(opponent);
+        opponent.hp-=this.atk - (0.3*opponent.getDef());
+        inTurn=false;
+    }
 }
